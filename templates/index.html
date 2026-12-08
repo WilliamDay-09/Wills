@@ -10,6 +10,7 @@
     <meta name="description" content="Visit Wills Café in Pembroke for delicious breakfasts, lunches, drinks and specials. View our menus, opening hours and location.">
 
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo.png') }}">
 
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
@@ -289,8 +290,9 @@
                 <div class="review-slide">
                     <div class="review-card">
                         <p>Reviews are currently unavailable.</p>
-                        <a href="YOUR_GOOGLE_REVIEW_LINK"
-                        target="_blank">
+                        <a href="https://share.google/TEn86wCY82GtfPu8X"
+                        target="_blank"
+                        rel="noopener noreferrer">
                         Read reviews on Google
                         </a>
                     </div>
@@ -347,7 +349,7 @@
                 review.relativePublishTimeDescription || "";
 
             const googleReviewLink =
-                review.googleMapsUri || "YOUR_GOOGLE_REVIEW_LINK";
+                review.googleMapsUri || "https://share.google/TEn86wCY82GtfPu8X";
 
 
             slide.innerHTML = `

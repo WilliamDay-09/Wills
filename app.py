@@ -4,10 +4,36 @@ load_dotenv()
 
 from flask import Flask, render_template, request, redirect, url_for
 import os
+import time
 import requests
 from flask import jsonify
 
+# Keep Google reviews in memory so we don't call the (paid) Places API
+# on every homepage visit.
+REVIEWS_CACHE_SECONDS = 60 * 60  # 1 hour
+_reviews_cache = {"data": None, "fetched_at": 0.0}
+
+
 def get_google_reviews():
+
+    now = time.time()
+
+    if (_reviews_cache["data"] is not None
+            and now - _reviews_cache["fetched_at"] < REVIEWS_CACHE_SECONDS):
+        return _reviews_cache["data"]
+
+    data = fetch_google_reviews()
+
+    if data is not None:
+        _reviews_cache["data"] = data
+        _reviews_cache["fetched_at"] = now
+        return data
+
+    # If Google is unavailable, keep showing the last reviews we had
+    return _reviews_cache["data"]
+
+
+def fetch_google_reviews():
 
     api_key = os.getenv("GOOGLE_MAPS_API_KEY")
     place_id = os.getenv("GOOGLE_PLACE_ID")
@@ -56,6 +82,10 @@ def about():
 @app.route("/contact")
 def contact():
     return render_template("contact.html")
+
+@app.route("/favicon.ico")
+def favicon():
+    return redirect(url_for("static", filename="images/logo.png"))
 
 @app.route("/api/reviews")
 def reviews():
@@ -139,4 +169,8 @@ def newsletter_signup():
         return redirect(url_for("index") + "?newsletter=error#newsletter")
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    # Local testing only. On the live server, start the site with:
+    #     gunicorn app:app
+    # Debug mode is off unless FLASK_DEBUG=1 is set, so it is never
+    # switched on by accident in production.
+    app.run(debug=os.getenv("FLASK_DEBUG") == "1")
