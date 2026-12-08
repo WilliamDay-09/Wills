@@ -1,0 +1,483 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Wills Café Pembroke | Breakfast, Lunch & Coffee</title>
+    <meta name="description" content="Visit Wills Café in Pembroke for delicious breakfasts, lunches, drinks and specials. View our menus, opening hours and location.">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navigation bar -->
+    <header>
+        <nav class="navbar">
+
+            <a href="/" class="logo">Wills</a>
+
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/menu">Menu</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/contact">Contact</a></li>
+            </ul>
+
+            <div class="social-links">
+                <a href="https://www.facebook.com/profile.php?id=61557275656974"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit our Facebook page">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+
+                <a href="https://www.instagram.com/wills.cafe.pembroke"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit our Instagram page">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+
+
+        </nav>
+    </header>
+
+
+    <!-- Main homepage content -->
+    <main>
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <p class="eyebrow">WELCOME TO WILLS</p>
+
+                <h1>Good food.<br>Good coffee.<br>Good company.</h1>
+
+                <p class="hero-description">
+                    A welcoming place to enjoy great food, freshly made coffee
+                    and a little time away from the everyday.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="/menu" class="primary-button">Explore our menu</a>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="reviews-section">
+
+            <div class="reviews-heading">
+                <p class="eyebrow">KIND WORDS</p>
+                <h2>Loved by our customers</h2>
+
+                <div class="google-rating">
+                    <span id="average-rating">--</span>
+                    <span class="rating-stars">★★★★★</span>
+                    <span id="review-count">Loading reviews...</span>
+                </div>
+            </div>
+
+            <div class="reviews-carousel">
+
+                <div class="reviews-track" id="reviews-track">
+                    <!-- Reviews inserted using JavaScript -->
+                </div>
+
+                <button class="review-arrow review-prev"
+                        onclick="moveReview(-1)"
+                        aria-label="Previous review">
+                    &#10094;
+                </button>
+
+                <button class="review-arrow review-next"
+                        onclick="moveReview(1)"
+                        aria-label="Next review">
+                    &#10095;
+                </button>
+
+            </div>
+
+            <div class="review-dots" id="review-dots"></div>
+
+            <p class="reviews-attribution">
+                Reviews provided by Google Maps. Reviews are displayed by relevance.
+            </p>
+
+            <a href="https://share.google/TEn86wCY82GtfPu8X"
+            target="_blank"
+            class="directions-button">
+                Read all reviews on Google →
+            </a>
+
+        </section>
+
+        <section class="newsletter-section">
+
+            <div class="newsletter-content">
+
+                <p class="eyebrow">STAY IN THE LOOP</p>
+
+                <h2>A little more Wills Café in your inbox.</h2>
+
+                <p class="newsletter-description">
+                    Sign up to hear about our latest menus, seasonal specials
+                    and news from the café.
+                </p>
+
+                <form
+                    class="newsletter-form"
+                    action="{{ url_for('newsletter_signup') }}"
+                    method="POST"
+                >
+
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        required
+                    >
+
+                    <label class="newsletter-consent">
+                        <input
+                            type="checkbox"
+                            name="consent"
+                            value="yes"
+                            required
+                        >
+
+                        I agree to receive marketing emails from Wills Café
+                        about menus, offers, events and café news.
+                        I can unsubscribe at any time.
+                    </label>
+
+                    <!-- Spam protection: real visitors leave this blank -->
+                    <div class="newsletter-honeypot" aria-hidden="true">
+                        <label>
+                            Leave this empty
+                            <input type="text" name="website" tabindex="-1" autocomplete="off">
+                        </label>
+                    </div>
+
+                    <button type="submit">
+                        Sign me up
+                    </button>
+
+                </form>
+
+                <div class="newsletter-message">
+
+                    {% if request.args.get('newsletter') == 'success' %}
+                        <p class="success-message">
+                            Thank you for subscribing! You're on the list.
+                        </p>
+
+                    {% elif request.args.get('newsletter') == 'duplicate' %}
+                        <p class="success-message">
+                            You're already subscribed!
+                        </p>
+
+                    {% elif request.args.get('newsletter') == 'consent' %}
+                        <p class="error-message">
+                            Please tick the consent box to subscribe.
+                        </p>
+
+                    {% elif request.args.get('newsletter') == 'invalid' %}
+                        <p class="error-message">
+                            Please enter your email address.
+                        </p>
+
+                    {% elif request.args.get('newsletter') == 'error' %}
+                        <p class="error-message">
+                            Something went wrong. Please try again later.
+                        </p>
+                    {% endif %}
+
+                </div>
+
+                <p class="newsletter-small">
+                    We promise not to overcrowd your inbox.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <div class="footer-socials">
+            <h3>Follow Us</h3>
+
+            <div class="social-links">
+                <a href="https://www.facebook.com/profile.php?id=61557275656974"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+
+                <a href="https://www.instagram.com/wills.cafe.pembroke"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+        </div>
+
+        <p>&copy; 2026 Wills Café. All rights reserved.</p>
+    </footer>
+
+    <script>
+
+    let reviewIndex = 0;
+
+    let reviews = [];
+
+    const reviewTrack = document.getElementById("reviews-track");
+    const reviewDotsContainer = document.getElementById("review-dots");
+
+
+    // Load reviews from our Flask backend
+    async function loadReviews() {
+
+        try {
+
+            const response = await fetch("/api/reviews");
+
+            if (!response.ok) {
+                throw new Error("Failed to retrieve reviews");
+            }
+
+            const data = await response.json();
+
+            // Display average rating
+            document.getElementById("average-rating").textContent =
+                data.rating ?? "N/A";
+
+            // Display number of reviews
+            document.getElementById("review-count").textContent =
+                data.userRatingCount
+                    ? `Based on ${data.userRatingCount} Google reviews`
+                    : "Google reviews";
+
+            // Get the reviews
+            reviews = data.reviews || [];
+
+            // Display them
+            displayReviews();
+
+        } catch (error) {
+
+            console.error("Error loading reviews:", error);
+
+            reviewTrack.innerHTML = `
+                <div class="review-slide">
+                    <div class="review-card">
+                        <p>Reviews are currently unavailable.</p>
+                        <a href="YOUR_GOOGLE_REVIEW_LINK"
+                        target="_blank">
+                        Read reviews on Google
+                        </a>
+                    </div>
+                </div>
+            `;
+
+        }
+
+    }
+
+
+    // Build the review cards
+    function displayReviews() {
+
+        reviewTrack.innerHTML = "";
+        reviewDotsContainer.innerHTML = "";
+
+        if (reviews.length === 0) {
+
+            reviewTrack.innerHTML = `
+                <div class="review-slide">
+                    <div class="review-card">
+                        <p>No reviews are currently available.</p>
+                    </div>
+                </div>
+            `;
+
+            return;
+        }
+
+        reviews.forEach((review, index) => {
+
+            const slide = document.createElement("div");
+
+            slide.classList.add("review-slide");
+
+            const rating = review.rating || 0;
+
+            const stars = "★".repeat(Math.round(rating)) +
+                        "☆".repeat(5 - Math.round(rating));
+
+            const author = review.authorAttribution?.displayName
+                        || "Google reviewer";
+
+            const authorLink = review.authorAttribution?.uri;
+
+            let reviewText = review.text?.text || "No review text available.";
+
+            if (reviewText.length > 350) {
+                reviewText = reviewText.substring(0, 350) + "...";
+            }
+
+            const reviewDate =
+                review.relativePublishTimeDescription || "";
+
+            const googleReviewLink =
+                review.googleMapsUri || "YOUR_GOOGLE_REVIEW_LINK";
+
+
+            slide.innerHTML = `
+                <div class="review-card">
+
+                    <div class="review-stars">${stars}</div>
+
+                    <p class="review-text"></p>
+
+                    <h3 class="review-author"></h3>
+
+                    <span class="review-date"></span>
+
+                    <a class="review-source"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                        View on Google Maps
+                    </a>
+
+                </div>
+            `;
+
+
+            // Add text safely rather than interpreting it as HTML
+            slide.querySelector(".review-text").textContent =
+                reviewText;
+
+            const authorElement = slide.querySelector(".review-author");
+
+            if (authorLink) {
+
+                const link = document.createElement("a");
+
+                link.href = authorLink;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+                link.textContent = author;
+
+                authorElement.appendChild(link);
+
+            } else {
+
+                authorElement.textContent = author;
+
+            }
+
+
+            slide.querySelector(".review-date").textContent =
+                reviewDate;
+
+            slide.querySelector(".review-source").href =
+                googleReviewLink;
+
+
+            reviewTrack.appendChild(slide);
+
+
+            // Create dots
+            const dot = document.createElement("button");
+
+            dot.classList.add("carousel-dot");
+
+            dot.setAttribute(
+                "aria-label",
+                "Go to review " + (index + 1)
+            );
+
+            dot.addEventListener("click", function() {
+
+                showReview(index);
+
+            });
+
+            reviewDotsContainer.appendChild(dot);
+
+        });
+
+
+        showReview(0);
+
+    }
+
+
+    // Move to a specific review
+    function showReview(index) {
+
+        if (reviews.length === 0) return;
+
+        reviewIndex = index;
+
+        reviewTrack.style.transform =
+            `translateX(-${reviewIndex * 100}%)`;
+
+        const dots =
+            reviewDotsContainer.querySelectorAll(".carousel-dot");
+
+        dots.forEach(dot => dot.classList.remove("active"));
+
+        if (dots[reviewIndex]) {
+            dots[reviewIndex].classList.add("active");
+        }
+
+    }
+
+
+    // Previous/next buttons
+    function moveReview(direction) {
+
+        if (reviews.length === 0) return;
+
+        reviewIndex += direction;
+
+        if (reviewIndex >= reviews.length) {
+            reviewIndex = 0;
+        }
+
+        if (reviewIndex < 0) {
+            reviewIndex = reviews.length - 1;
+        }
+
+        showReview(reviewIndex);
+
+    }
+
+
+    // Load everything when the page loads
+    loadReviews();
+
+    </script>
+
+</body>
+
+</html>

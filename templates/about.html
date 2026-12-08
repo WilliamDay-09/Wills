@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Us | Wills Café Pembroke</title>
+    <meta name="description" content="Discover Wills Café in Pembroke, a local café serving breakfast, lunch, drinks and more. Learn about our café and what we offer.">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="/" class="logo">WILLS</a>
+
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/menu">Menu</a></li>
+                <li><a href="/about" class="active">About</a></li>
+                <li><a href="/contact">Contact</a></li>
+            </ul>
+
+            <div class="social-links">
+                <a href="https://www.facebook.com/profile.php?id=61557275656974"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit our Facebook page">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+
+                <a href="https://www.instagram.com/wills.cafe.pembroke"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit our Instagram page">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+
+        </nav>
+    </header>
+
+    <main class="about-page">
+
+        <section class="about-heading">
+            <p class="eyebrow">OUR STORY</p>
+            <h1>Welcome to Wills Café</h1>
+
+            <p>
+                A place for great food, good coffee and welcoming company.
+            </p>
+        </section>
+
+        <section class="about-content">
+
+            <div class="about-text">
+                <h2>A little about us</h2>
+
+                <p>
+                    Welcome to Wills Café. We are a family-owned café dedicated to providing our customers with a warm and inviting atmosphere, 
+                    where they can enjoy delicious meals and freshly brewed coffee. 
+                    Our passion for quality ingredients and exceptional service is at the heart of everything we do.
+                </p>
+
+                <p>
+                    Whether you're stopping by for breakfast, enjoying
+                    lunch with friends or grabbing a coffee, we look
+                    forward to welcoming you.
+                </p>
+            </div>
+
+            <div class="about-image">
+                <img src="{{ url_for('static', filename='images/wills.jpg') }}"
+                     alt="Wills Café">
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-socials">
+            <h3>Follow Us</h3>
+
+            <div class="social-links">
+                <a href="https://www.facebook.com/profile.php?id=61557275656974"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+
+                <a href="https://www.instagram.com/wills.cafe.pembroke"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+        </div>
+
+        <p>&copy; 2026 Wills Café. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

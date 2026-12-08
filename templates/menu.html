@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Menu | Wills Café Pembroke</title>
+    <meta name="description" content="Explore the breakfast, lunch, drinks and specials menus at Wills Café in Pembroke.">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <nav class="navbar">
+
+            <a href="/" class="logo">WILLS</a>
+
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/menu" class="active">Menu</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/contact">Contact</a></li>
+            </ul>
+
+            <div class="social-links">
+                <a href="https://www.facebook.com/profile.php?id=61557275656974"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit our Facebook page">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+
+                <a href="https://www.instagram.com/wills.cafe.pembroke"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit our Instagram page">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+
+        </nav>
+    </header>
+
+
+    <!-- Menu page -->
+    <main class="menu-page">
+
+        <section class="menu-heading">
+
+            <p class="eyebrow">FRESHLY PREPARED</p>
+
+            <h1>Our Menus</h1>
+
+            <p>Explore our selection of food and drinks.</p>
+
+        </section>
+
+
+        <!-- Menu selection buttons -->
+        <section class="menu-selector">
+
+            <button class="menu-tab active"
+                    onclick="showMenu('breakfast', this)">
+                Breakfast
+            </button>
+
+            <button class="menu-tab"
+                    onclick="showMenu('lunch', this)">
+                Lunch
+            </button>
+
+            <button class="menu-tab"
+                    onclick="showMenu('drinks', this)">
+                Drinks
+            </button>
+
+            <button class="menu-tab"
+                    onclick="showMenu('Festive', this)">
+                Festive
+            </button>
+
+        </section>
+
+
+        <!-- Menu images -->
+        <section class="menu-container">
+
+            <div class="menu-content active" id="breakfast">
+
+                <img
+                    src="{{ url_for('static', filename='images/Breakfast.jpg') }}"
+                    alt="Wills Café breakfast menu"
+                    class="menu-image">
+
+            </div>
+
+
+            <div class="menu-content" id="lunch">
+
+                <img
+                    src="{{ url_for('static', filename='images/lunch.jpg') }}"
+                    alt="Wills Café lunch menu"
+                    class="menu-image">
+
+            </div>
+
+
+            <div class="menu-content" id="drinks">
+
+                <img
+                    src="{{ url_for('static', filename='images/drinks.jpg') }}"
+                    alt="Wills Café drinks menu"
+                    class="menu-image">
+
+            </div>
+
+
+            <div class="menu-content" id="Festive">
+
+                <img
+                    src="{{ url_for('static', filename='images/festive.jpg') }}"
+                    alt="Wills Café festive menu"
+                    class="menu-image">
+
+                <br>
+
+                <img
+                    src="{{ url_for('static', filename='images/festive_drinks.jpg') }}"
+                    alt="Wills Café festive drinks menu"
+                    class="menu-image">
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-socials">
+            <h3>Follow Us</h3>
+
+            <div class="social-links">
+                <a href="https://www.facebook.com/profile.php?id=61557275656974"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+
+                <a href="https://www.instagram.com/wills.cafe.pembroke"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+        </div>
+
+        <p>&copy; 2026 Wills Café. All rights reserved.</p>
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script>
+
+        function showMenu(menuName, button) {
+
+            // Hide all menus
+            const menus = document.querySelectorAll(".menu-content");
+
+            menus.forEach(menu => {
+                menu.classList.remove("active");
+            });
+
+
+            // Remove active state from all buttons
+            const buttons = document.querySelectorAll(".menu-tab");
+
+            buttons.forEach(tab => {
+                tab.classList.remove("active");
+            });
+
+
+            // Display the selected menu
+            document.getElementById(menuName).classList.add("active");
+
+
+            // Highlight the selected button
+            button.classList.add("active");
+
+        }
+
+    </script>
+
+</body>
+
+</html>
